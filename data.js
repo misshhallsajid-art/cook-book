@@ -112,7 +112,7 @@ const fmt=n=>n.toLocaleString("en-US"); /* 2200 -> 2,200 */
 const INTRO={Breakfast:"Easy, filling plates to start the day.",Lunch:"Hearty midday meals the whole family will enjoy.",Dinner:"Warm, comforting dishes for the evening table.",Desserts:"Sweet endings, made simply at home.",Snacks:"Crispy bites and quick plates for any time of day."};
 
 /* Kitab ke cover ki maloomat: publisher ka naam aur "Recipe By" ke neeche likha jane wala aap ka naam. */
-const BOOK={publisher:"Home Kitchen Publishing",email:"your-email@example.com"};
+const BOOK={publisher:"Home Kitchen Publishing",email:"misshhallsajid@gmail.com"};
 /* BOOK.email: yahan apna email likhein. "Join for new recipes" form ka message isi par aata hai. */
 /* NEW_COUNT: "Recently added" mein sab se naye (sab se bari id wale) kitne recipes dikhane hain. */
 const NEW_COUNT=6;
