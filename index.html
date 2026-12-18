@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cook Book - Recipe Book</title>
+<meta name="description" content="Browse recipes by category, search dishes, view ingredients and steps, and save your favorites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=Mrs+Saint+Delafield&family=Cormorant+Garamond:wght@500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A231E'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14v12a5 5 0 0 0 10 0V14M25 14v36'/%3E%3Cpath d='M44 50V14c-6 4-8 12-8 20h8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20">
+</head>
+<body>
+<header class="nav" style="top:env(safe-area-inset-top,0px)">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <a href="#" class="brandnav flex items-center gap-2 text-2xl" style="color:var(--pri);text-decoration:none"><span class="logo sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>Cook Book</a>
+    <div class="flex items-center gap-2">
+      <a href="#join" class="chip hidden md:inline-block" style="text-decoration:none">Join</a>
+      <button class="chip hidden md:inline-block" data-svc="plan">Meal planner</button>
+      <button class="chip hidden md:inline-block" data-svc="shop">Shopping list</button>
+      <button id="favBtn" class="chip" aria-pressed="false">♥ <span class="hidden sm:inline">Favorites</span> <span id="favCount">0</span></button>
+      <button id="themeBtn" class="chip" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero cover-page" aria-label="Cover">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="a-pizza" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="100" r="95"/><circle cx="100" cy="100" r="84"/><circle cx="100" cy="100" r="89" stroke-dasharray="2 5"/><circle cx="68" cy="64" r="12"/><circle cx="68" cy="64" r="7" stroke-dasharray="2 3"/><circle cx="65" cy="62" r=".9"/><circle cx="71" cy="67" r=".9"/><circle cx="118" cy="56" r="12"/><circle cx="118" cy="56" r="7" stroke-dasharray="2 3"/><circle cx="115" cy="54" r=".9"/><circle cx="121" cy="59" r=".9"/><circle cx="148" cy="92" r="12"/><circle cx="148" cy="92" r="7" stroke-dasharray="2 3"/><circle cx="145" cy="90" r=".9"/><circle cx="151" cy="95" r=".9"/><circle cx="100" cy="100" r="12"/><circle cx="100" cy="100" r="7" stroke-dasharray="2 3"/><circle cx="97" cy="98" r=".9"/><circle cx="103" cy="103" r=".9"/><circle cx="58" cy="112" r="12"/><circle cx="58" cy="112" r="7" stroke-dasharray="2 3"/><circle cx="55" cy="110" r=".9"/><circle cx="61" cy="115" r=".9"/><circle cx="138" cy="136" r="12"/><circle cx="138" cy="136" r="7" stroke-dasharray="2 3"/><circle cx="135" cy="134" r=".9"/><circle cx="141" cy="139" r=".9"/><circle cx="92" cy="146" r="12"/><circle cx="92" cy="146" r="7" stroke-dasharray="2 3"/><circle cx="89" cy="144" r=".9"/><circle cx="95" cy="149" r=".9"/><circle cx="112" cy="170" r="12"/><circle cx="112" cy="170" r="7" stroke-dasharray="2 3"/><circle cx="109" cy="168" r=".9"/><circle cx="115" cy="173" r=".9"/><path d="M40 80 q6 -4 12 0 M150 60 q6 -4 12 0 M80 125 q6 -4 12 0 M120 120 q6 -4 12 0 M60 150 q6 -4 12 0"/></g></symbol>
+<symbol id="a-bread" viewBox="0 0 240 120"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 82C10 40 60 15 120 15s110 25 110 67c0 18-14 26-30 26H40c-16 0-30-8-30-26z"/><path d="M58 38q16 16 10 44M108 28q16 24 8 58M160 32q16 26 8 54"/><path d="M22 96h196M30 88l10-6M60 96l10-6M110 98l10-6M170 98l10-6M200 92l10-6"/></g></symbol>
+<symbol id="a-leaf" viewBox="0 0 120 180"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M60 5C100 40 115 100 60 175 5 100 20 40 60 5z"/><path d="M60 10v160M60 50 35 70M60 50l25 20M60 80 30 105M60 80l30 25M60 110 38 135M60 110l22 25"/></g></symbol>
+<symbol id="a-lettuce" viewBox="0 0 200 180"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 120C0 80 30 40 60 50c10-30 50-35 65-5 35-10 65 25 50 60 15 35-25 65-55 55-20 20-60 15-70-10-20 10-40-5-30-30z"/><path d="M100 160c0-40-5-70 0-100M100 120C80 110 65 100 55 80M100 120c20-10 40-20 50-40M100 90C85 80 78 70 75 58M100 90c15-10 25-20 28-32"/></g></symbol>
+<symbol id="a-rosemary" viewBox="0 0 120 200"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M60 195C58 130 62 70 60 10"/><path d="M60 28 l-18 -10 M60 23 l21 -10 M60 39 l-21 -10 M60 34 l24 -10 M60 50 l-24 -10 M60 45 l18 -10 M60 61 l-18 -10 M60 56 l21 -10 M60 72 l-21 -10 M60 67 l24 -10 M60 83 l-24 -10 M60 78 l18 -10 M60 94 l-18 -10 M60 89 l21 -10 M60 105 l-21 -10 M60 100 l24 -10 M60 116 l-24 -10 M60 111 l18 -10 M60 127 l-18 -10 M60 122 l21 -10 M60 138 l-21 -10 M60 133 l24 -10 M60 149 l-24 -10 M60 144 l18 -10 M60 160 l-18 -10 M60 155 l21 -10 M60 171 l-21 -10 M60 166 l24 -10 M60 182 l-24 -10 M60 177 l18 -10 "/></g></symbol>
+</defs></svg>
+  <svg class="art" viewBox="0 0 200 200" style="--w:270px;left:-95px;top:60px;transform:rotate(-10deg)" aria-hidden="true"><use href="#a-pizza"/></svg><svg class="art" viewBox="0 0 240 120" style="--w:250px;left:-20px;top:-34px;transform:rotate(-6deg)" aria-hidden="true"><use href="#a-bread"/></svg><svg class="art" viewBox="0 0 120 200" style="--w:130px;left:38%;top:-50px;transform:rotate(18deg)" aria-hidden="true"><use href="#a-rosemary"/></svg><svg class="art" viewBox="0 0 200 180" style="--w:230px;right:-30px;top:20px;transform:rotate(8deg)" aria-hidden="true"><use href="#a-lettuce"/></svg><svg class="art" viewBox="0 0 120 180" style="--w:110px;right:7%;top:40%;transform:rotate(28deg)" aria-hidden="true"><use href="#a-leaf"/></svg><svg class="art" viewBox="0 0 200 200" style="--w:320px;right:-105px;bottom:-70px;transform:rotate(14deg)" aria-hidden="true"><use href="#a-pizza"/></svg><svg class="art" viewBox="0 0 120 200" style="--w:140px;right:13%;bottom:-40px;transform:rotate(-14deg)" aria-hidden="true"><use href="#a-rosemary"/></svg><svg class="art" viewBox="0 0 120 180" style="--w:130px;left:22%;bottom:-40px;transform:rotate(-24deg)" aria-hidden="true"><use href="#a-leaf"/></svg><svg class="art" viewBox="0 0 240 120" style="--w:240px;left:-45px;bottom:6px;transform:rotate(-4deg)" aria-hidden="true"><use href="#a-bread"/></svg><svg class="art" viewBox="0 0 200 180" style="--w:190px;left:-40px;top:52%;transform:rotate(-8deg)" aria-hidden="true"><use href="#a-lettuce"/></svg>
+  <div class="cp-center">
+    <p class="cp-top" id="bookPub"></p>
+    <h1 class="cp-title">COOK<br>BOOK</h1>
+    <p class="cp-by">Inspired By</p>
+    <p class="cp-sign">World Chefs</p>
+    <p class="cp-chefs" id="coverChefs"></p>
+    <p class="cp-desc">Easy step-by-step recipes, portion guides and ingredient swaps for every home cook.</p>
+    <a class="cp-btn" href="#recipes">Open the book</a>
+  </div>
+</section>
+
+<section id="introduction" class="max-w-3xl mx-auto px-4 py-14 text-center">
+  <p class="eyebrow">Introduction</p>
+  <h2 class="serif text-4xl">Welcome to the kitchen</h2>
+  <p class="mt-4 text-lg" style="color:var(--mut)">This book collects simple home-style recipes for every meal of the day. Every recipe has clear steps, honest timings, a chef's tip and a backup for any ingredient you may not have.</p>
+  <ol class="howto">
+    <li><b>1</b><span>Open the Contents and choose a chapter.</span></li>
+    <li><b>2</b><span>Pick a portion. Ingredients, serving size and time adjust.</span></li>
+    <li><b>3</b><span>Tap <i>Start cooking</i> to follow one step at a time, with a timer.</span></li>
+    <li><b>4</b><span>Write notes, build a shopping list or plan your week.</span></li>
+  </ol>
+  <button class="btn mt-2" data-svc="plan">Plan your week</button>
+  <p class="mt-10 italic" style="color:var(--mut)">For everyone who cooks with love, and for the people who gather around the table.</p>
+</section>
+
+<section id="new" class="max-w-6xl mx-auto px-4 pt-2 pb-6">
+  <p class="eyebrow">Recently added</p>
+  <h2 class="serif text-3xl">Fresh in the kitchen</h2>
+  <div id="newList" class="newrow"></div>
+</section>
+
+<main id="recipes" class="max-w-6xl mx-auto px-4 py-8">
+  <div class="grid grid-cols-2 md:flex gap-3 mb-8">
+      <input id="q" class="field col-span-2 md:col-span-1" type="search" placeholder="Search recipes or ingredients, e.g. chicken" aria-label="Search recipes">
+      <select id="diff" class="field md:max-w-[190px]" aria-label="Filter by difficulty">
+        <option value="">Any difficulty</option><option>Easy</option><option>Medium</option><option>Hard</option>
+      </select>
+      <select id="diet" class="field md:max-w-[190px]" aria-label="Filter by diet"><option value="">Any diet</option><option value="veg">Vegetarian</option><option value="non">Non-vegetarian</option></select>
+      <select id="sort" class="field md:max-w-[190px]" aria-label="Sort recipes">
+        <option value="">Sort: Default</option><option value="az">Name A to Z</option><option value="time">Quickest first</option><option value="easy">Easiest first</option>
+      </select>
+      <button id="surprise" class="btn col-span-2 md:col-span-1" type="button" style="white-space:nowrap">Surprise me</button>
+    </div>
+  <p class="eyebrow">Table of contents</p>
+  <div id="chips" class="toc-wrap" role="group" aria-label="Chapters"></div>
+  <div class="flex items-baseline justify-between mt-6 mb-4">
+    <h2 id="title" class="serif text-3xl">All recipes</h2>
+    <span id="count" style="color:var(--mut)" class="text-sm"></span>
+  </div>
+  <p id="intro" class="mb-5" style="color:var(--mut);font-style:italic"></p>
+  <div id="grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+  <div id="empty" class="hidden text-center py-16">
+    <p class="serif text-2xl" id="emptyT"></p>
+    <p class="mt-2" style="color:var(--mut)" id="emptyD"></p>
+    <button id="reset" class="btn mt-5">Show all recipes</button>
+  </div>
+</main>
+
+<section id="chefs" class="max-w-6xl mx-auto px-4 pb-14">
+  <p class="eyebrow">Chefs who inspire this book</p>
+  <h2 class="serif text-3xl">Around the world, one table</h2>
+  <div id="chefList" class="chefs"></div>
+  <p class="text-sm mt-4" style="color:var(--mut)">The recipes in this book are simple home versions written for this project. These chefs are shown as inspiration, not as the authors of these exact recipes.</p>
+</section>
+
+<section id="guide" class="max-w-6xl mx-auto px-4 pb-14">
+  <p class="eyebrow">Kitchen guide</p>
+  <h2 class="serif text-3xl">Measurements, words and pantry basics</h2>
+  <div class="gcards">
+    <div class="gcard"><h3 class="serif">Volume</h3><dl class="mfacts"><div><dt>1 teaspoon</dt><dd>5 ml</dd></div><div><dt>1 tablespoon</dt><dd>3 tsp = 15 ml</dd></div><div><dt>¼ cup</dt><dd>4 tbsp = 60 ml</dd></div><div><dt>½ cup</dt><dd>120 ml</dd></div><div><dt>1 cup</dt><dd>240 ml</dd></div></dl></div>
+    <div class="gcard"><h3 class="serif">Weight</h3><dl class="mfacts"><div><dt>1 ounce</dt><dd>28 g</dd></div><div><dt>1 pound</dt><dd>454 g</dd></div><div><dt>1 kg</dt><dd>2.2 lb</dd></div><div><dt>1 cup flour</dt><dd>about 125 g</dd></div><div><dt>1 cup sugar</dt><dd>about 200 g</dd></div><div><dt>1 cup rice</dt><dd>about 185 g</dd></div></dl></div>
+    <div class="gcard"><h3 class="serif">Oven heat</h3><dl class="mfacts"><div><dt>150 °C</dt><dd>300 °F</dd></div><div><dt>180 °C</dt><dd>350 °F</dd></div><div><dt>200 °C</dt><dd>400 °F</dd></div><div><dt>220 °C</dt><dd>425 °F</dd></div></dl></div>
+    <div class="gcard"><h3 class="serif">Quick converter</h3><div class="conv"><input id="cvIn" type="number" class="field" value="1" min="0" step="any" aria-label="Amount"><select id="cvSel" class="field" aria-label="Convert from"><option value="cup">cup to ml</option><option value="tbsp">tablespoon to ml</option><option value="tsp">teaspoon to ml</option><option value="oz">ounce to g</option><option value="lb">pound to g</option><option value="kg">kg to pound</option><option value="C">°C to °F</option><option value="F">°F to °C</option></select></div><p id="cvOut" class="cvout"></p></div>
+  </div>
+  <h3 class="serif text-2xl mt-10 mb-3">Glossary</h3><dl id="gloss" class="gloss"></dl>
+  <h3 class="serif text-2xl mt-10 mb-3">Pantry basics</h3><div id="pantry" class="pantry"></div>
+</section>
+
+<section id="index" class="max-w-6xl mx-auto px-4 pb-14">
+  <p class="eyebrow">Index</p>
+  <h2 class="serif text-3xl">Index A to Z</h2>
+  <p class="mt-1 mb-5" style="color:var(--mut)">Find a recipe or an ingredient. Tap a number to open that recipe.</p>
+  <div id="indexList" class="ixgrid"></div>
+  <p class="mt-8 text-sm italic" style="color:var(--mut)">With thanks to the great chefs and home cooks whose work inspires this book.</p>
+</section>
+
+<section id="join" class="max-w-3xl mx-auto px-4 pb-16">
+  <div class="joinbox">
+    <p class="eyebrow">Join</p>
+    <h2 class="serif text-3xl">Join for new recipes</h2>
+    <p class="mt-2" style="color:var(--mut)">Leave your email and we will let you know when new recipes are added.</p>
+    <form id="joinForm" class="joinform" novalidate>
+      <label class="sr-only" for="jn">Your name (optional)</label>
+      <input id="jn" class="field" type="text" placeholder="Your name (optional)" autocomplete="name">
+      <label class="sr-only" for="je">Your email</label>
+      <input id="je" class="field" type="email" placeholder="Your email" autocomplete="email">
+      <button class="btn" type="submit">Join</button>
+    </form>
+    <p id="jmsg" class="text-sm mt-3" role="status"></p>
+    <p class="text-xs mt-2" style="color:var(--mut)">This opens your email app with a ready message. Press send to finish. Nothing is stored on this website.</p>
+  </div>
+</section>
+
+<footer class="border-t" style="border-color:var(--ln)">
+  <div class="max-w-6xl mx-auto px-4 py-10 grid gap-8 grid-cols-2">
+    <div><p class="serif text-3xl" style="color:var(--pri)">Cook Book</p><p class="mt-2 text-sm" style="color:var(--mut)">Simple recipes, honest flavors, made at home.</p></div>
+    <div><h3 class="font-bold mb-3">Quick links</h3><ul class="qlinks space-y-1"><li><a href="#">Home</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#introduction">Introduction</a></li><li><a href="#chefs">World chefs</a></li><li><a href="#guide">Kitchen guide</a></li><li><a href="#index">Index A to Z</a></li><li><a href="#join">Join for new recipes</a></li><li><button data-svc="plan">Meal planner</button></li><li><button data-svc="shop">Shopping list</button></li></ul></div>
+  </div>
+  <div class="border-t py-4 text-center text-xs" style="border-color:var(--ln);color:var(--mut)">Cook Book Recipe Book. Your favorites, notes and shopping list are saved in this browser.</div>
+</footer>
+
+<nav id="mbar" aria-label="Quick actions"><a href="#recipes">Recipes</a><button data-svc="shop">Shopping list</button><a href="#">Top</a></nav>
+<div id="svc" class="ov" role="dialog" aria-modal="true"><div class="svcbox" id="svcBox"></div></div>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet" id="sheet"></div></div>
+
+<script src="data.js?v=20"></script>
+<script src="app.js?v=20"></script>
+</body>
+</html>
